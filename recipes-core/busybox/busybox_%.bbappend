@@ -1,11 +1,15 @@
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:${THISDIR}/files:"
 
 # Drop config fragments from other layers that re-enable unwanted
-# utilities: ftpget.cfg (meta-imx, ftpget/ftpput applets), and the
-# oe-core fragments for the busybox user management utilities
-# (adduser/addgroup/..., handled by shadow in the Ka-Ro images), the
-# resize applet and the sha1sum fragment (SHA hardware acceleration
-# is governed by no-sha-hwaccel.cfg instead).
+# utilities: ftpget.cfg (meta-imx, ftpget/ftpput applets) and the
+# oe-core fragment for the busybox user management utilities
+# (adduser/addgroup/..., handled by shadow in the Ka-Ro images).
+# resize.cfg and sha1sum.cfg are dropped as well: the oe-core base
+# defconfig has CONFIG_RESIZE/CONFIG_SHA1SUM off and karo.cfg
+# re-enables the applets itself, so the fragments would only re-add
+# CONFIG_FEATURE_RESIZE_PRINT and CONFIG_SHA1_SMALL=3. SHA hardware
+# acceleration is governed separately: sha_accel.cfg (oe-core, x86-64
+# only) versus no-sha-hwaccel.cfg (all other architectures, below).
 SRC_URI:remove = " \
     file://ftpget.cfg \
     file://login-utilities.cfg \
@@ -32,7 +36,6 @@ SRC_URI:append = " \
 
 PACKAGES =+ "${PN}-inetd"
 FILES:${PN}-inetd = "${sysconfdir}/init.d/${PN}-inetd"
-PROVIDES += "${PN}-inetd"
 
 # busybox-inetd is recommended into every image with busybox, so the
 # inetd super server starts on the sysvinit/mdev images. oe-core ships
@@ -59,11 +62,14 @@ FILES:${PN} += "${@ bb.utils.contains('DISTRO_FEATURES', 'systemd', \
                     "${sysconfdir}/network/run ${sysconfdir}/default/volatiles/99_busybox", d)}"
 
 do_install:append () {
-    if ${@ bb.utils.contains('DISTRO_FEATURES', 'systemd', 'false', 'true', d)};then
-        if [ -e ${D}${sysconfdir}/init.d/inetd.${BPN} ];then
-            mv -vi ${D}${sysconfdir}/init.d/inetd.${BPN} ${D}${sysconfdir}/init.d/${PN}-inetd
-        fi
+    if [ -e ${D}${sysconfdir}/init.d/inetd.${BPN} ];then
+        mv -vi ${D}${sysconfdir}/init.d/inetd.${BPN} ${D}${sysconfdir}/init.d/${PN}-inetd
+    fi
 
+    if ${@ bb.utils.contains('DISTRO_FEATURES', 'systemd', 'true', 'false', d)};then
+        install -v -d 0755 ${D}${sysconfdir}/sysctl.d
+        install -v -m 0664 ${UNPACKDIR}/sysrq.conf ${D}${sysconfdir}/sysctl.d/
+    else
         install -d -m 0755 ${D}${sysconfdir}/network
         ln -snvf /run/network ${D}${sysconfdir}/network/run
 
@@ -71,18 +77,5 @@ do_install:append () {
         install -d ${D}${sysconfdir}/default/volatiles
         printf 'd root root 0755 /run/network none\n' \
             > ${D}${sysconfdir}/default/volatiles/99_busybox
-
-        if ${@ bb.utils.contains('MACHINE_FEATURES', 'emmc', 'true', 'false', d)};then
-            if grep -q "CONFIG_INIT=y" ${B}/.config && \
-                    ${@bb.utils.contains('VIRTUAL-RUNTIME_init_manager','mdev-busybox','true','false',d)}; then
-                # Change the value of ENABLE_ROOTFS_FSCK in ${sysconfdir}/default/rcS to yes.
-                # The sysvinit bbappend applies the same change to the rcS-default
-                # file of the sysvinit recipe.
-                sed -i '/^ENABLE_ROOTFS_FSCK=/s/no/yes/' ${D}${sysconfdir}/default/rcS
-            fi
-        fi
-    else
-        install -v -d 0755 ${D}${sysconfdir}/sysctl.d
-        install -v -m 0664 ${UNPACKDIR}/sysrq.conf ${D}${sysconfdir}/sysctl.d/
     fi
 }
