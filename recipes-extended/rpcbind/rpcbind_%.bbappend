@@ -12,7 +12,7 @@ do_install:prepend() {
     if ! ${@bb.utils.contains('DISTRO_FEATURES', 'ipv6', 'true', 'false', d)} \
        && ! ${@bb.utils.contains('PACKAGECONFIG', 'systemd', 'true', 'false', d)}; then
         install -d ${D}${systemd_system_unitdir}
-        printf '' > ${D}${systemd_system_unitdir}/placeholder.socket
+        touch ${D}${systemd_system_unitdir}/placeholder.socket
     fi
 }
 
