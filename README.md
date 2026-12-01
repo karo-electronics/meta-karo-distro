@@ -36,12 +36,10 @@ details):
   the target (`conf/distro/include/karo-distro.inc`)
 * `NETWORK_INTERFACES` - interfaces configured by init-ifupdown
 * `NETWORK_INTERFACES_AUTO` - subset brought up automatically
-* `PRIMARY_NETWORK_INTERFACE` - optional; the interface whose DHCP
-  state seeds `/etc/ntp.conf` and `/etc/resolv.conf`
-  (`recipes-connectivity/dhcpcd`); must be listed in
-  `NETWORK_INTERFACES`
 * `KARO_PACKAGING_VENDOR` - flash packaging vendor, selects
   `recipes-karo/images/packaging/karo-<vendor>.inc`
+* `KARO_PACKAGE_LICENSE_FILES` - extra files to be shipped in the
+  flash package `licenses/` directory
 * `WIC_PARTITIONS_EXPORT` - wic partitions exported as standalone
   filesystem images (`classes/export-wic-partitions.bbclass`)
 * `BOOTFS_PARTITION_SIZE`, `ROOTFS_PARTITION_SIZE`,
