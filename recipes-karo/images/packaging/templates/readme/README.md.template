@@ -1,0 +1,62 @@
+$package - flash package for $machine
+=====================================
+
+This package contains everything needed to set up a $machine module:
+the bootloader binaries, the 'uuu.auto' flash script and - for image
+packages - the system image.
+
+See our documentation: https://karo-electronics.github.io/docs/index.html
+
+How to flash this package
+-------------------------
+
+Requirements:
+
+  - the NXP Universal Update Utility (uuu),
+    https://github.com/nxp-imx/mfgtools/releases
+  - a USB cable between the host PC and the board's USB OTG port
+  - USB access rights on the host PC (run as root, or install the udev
+    rule printed by 'uuu -udev')
+
+Steps:
+
+  1. Set the board to serial download mode and connect the USB OTG port to the host PC.
+  2. Run the flash script from this directory:
+
+          uuu -v
+
+  3. Reset the board - it now boots from eMMC.
+
+Licensing
+---------
+
+For the license of the flash package itself, see the LICENSE file.
+
+The machine-readable declaration of all components of this package and
+their licenses is the SPDX 3.0 SBOM shipped as '$sbom'.
+
+Inside the 'licenses' folder you can find the following manifest files:
+- 'license.manifest'        (packages installed in the system image)
+- 'image_license.manifest'  (deployed components such as the bootloader and linux)
+Both manifests specify the license under which each package or component is distributed.
+The respective license texts are included in the 'licenses/texts/' directory as
+raw text files.
+
+$notes
+
+Source code
+-----------
+
+Some components (e.g. U-Boot, GPL-2.0-or-later) are distributed in this
+package in binary form under copyleft licenses. The complete
+corresponding source code for these components is available for at least
+three years from the date this package was distributed at:
+
+  https://github.com/karo-electronics
+
+Contact:
+
+  support@karo-electronics.de
+
+---------
+(c) 2026 - Ka-Ro electronics GmbH - www.karo-electronics.com

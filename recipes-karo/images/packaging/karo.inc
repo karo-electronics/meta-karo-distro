@@ -8,7 +8,7 @@ KARO_PACKAGING_VENDOR:use-nxp-bsp = "nxp"
 
 require karo-${KARO_PACKAGING_VENDOR}.inc
 
-FILESEXTRAPATHS:prepend := "${THISDIR}/uuu-script-templates:"
+FILESEXTRAPATHS:prepend := "${THISDIR}/templates/uuu:${THISDIR}/templates/readme:"
 
 def karo_layer_file(d, filename):
     import bb.fetch2
