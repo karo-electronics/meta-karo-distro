@@ -1,4 +1,5 @@
 LICENSE = "MIT"
+LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
 
 inherit core-image features_check
 
@@ -66,7 +67,7 @@ IMAGE_INSTALL:append = " \
     ntp \
     ntp-utils \
     parted \
-    ${@bb.utils.contains('DISTRO_FEATURES','pcie','pciutils','',d)} \
+    ${@bb.utils.contains('MACHINE_FEATURES','pcie','pciutils','',d)} \
     rsync \
     sysfsutils \
     tzdata \
@@ -74,11 +75,11 @@ IMAGE_INSTALL:append = " \
     util-linux-mkfs \
     util-linux-mount \
     util-linux-setterm \
-    ${@bb.utils.contains('DISTRO_FEATURES','csi-camera','v4l-utils','',d)} \
+    ${@bb.utils.contains('MACHINE_FEATURES','csi','v4l-utils','',d)} \
     ${@bb.utils.contains('DISTRO_FEATURES','u-boot-fw-utils','u-boot-fw-utils u-boot-default-env','',d)} \
-    ${@bb.utils.contains('DISTRO_FEATURES','wifi','wpa-supplicant','',d)} \
+    ${@bb.utils.contains('MACHINE_FEATURES','wifi','wpa-supplicant','',d)} \
 "
 
 IMAGE_INSTALL:append:use-nxp-bsp = " \
-    ${@ bb.utils.contains('DISTRO_FEATURES', 'wifi', bb.utils.contains('DISTRO_FEATURES', 'systemd', " firmwared", "", d), "", d)} \
+    ${@ bb.utils.contains('MACHINE_FEATURES', 'wifi', bb.utils.contains('DISTRO_FEATURES', 'systemd', " firmwared", "", d), "", d)} \
 "

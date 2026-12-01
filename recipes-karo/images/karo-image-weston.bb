@@ -7,8 +7,6 @@ require karo-image.inc
 IMAGE_FEATURES:remove = "ssh-server-dropbear"
 IMAGE_FEATURES += "ssh-server-openssh"
 
-LICENSE = "MIT"
-
 REQUIRED_DISTRO_FEATURES = "wayland"
 
 CORE_IMAGE_BASE_INSTALL:append = " \
@@ -25,7 +23,7 @@ IMAGE_INSTALL:append = " \
 
 IMAGE_INSTALL:append:mx95-nxp-bsp = " \
     packagegroup-fsl-gstreamer1.0 \
-    ${@bb.utils.contains('DISTRO_FEATURES', 'csi-camera', 'packagegroup-imx-isp', '', d)} \
+    ${@bb.utils.contains('MACHINE_FEATURES', 'csi', 'packagegroup-imx-isp', '', d)} \
 "
 
 ROOTFS_PARTITION_SIZE ?= "2097152"
