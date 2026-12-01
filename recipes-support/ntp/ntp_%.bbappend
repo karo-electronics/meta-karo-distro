@@ -1,6 +1,6 @@
 # On dhcpcd systems the dhcpcd recipe owns /etc/ntp.conf (as a symlink
-# into /run/dhcpcd, see its bbappend), so the ntp recipe must not ship
-# its own copy.
+# to /run/dhcpcd/ntp.conf on the /run tmpfs, seeded at boot from
+# ${libexecdir}/dhcpcd/ntp.conf; see its bbappend).
 FILES:${PN}:remove := "${@bb.utils.contains('DISTRO_FEATURES', 'dhcpcd', '${sysconfdir}/ntp.conf', '', d)}"
 
 do_install:append() {
