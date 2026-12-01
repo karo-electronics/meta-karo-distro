@@ -9,6 +9,8 @@ PACKAGECONFIG:remove = "udev"
 # runtime and restarts ntpd.
 PACKAGECONFIG:append = " ntp"
 
+# file://ntp.conf is the seed for /run/dhcpcd/ntp.conf (see do_install
+# below).
 SRC_URI:append = " file://ntp.conf"
 
 FILES:${PN} += " \
@@ -24,6 +26,14 @@ FILES:${PN} += " \
 # runtime ('cat new > /etc/ntp.conf' follows the symlink) even when
 # /etc itself is mounted read-only.
 do_install:append () {
+    # Request the NTP servers DHCP option (42) from the server, so the
+    # stock 50-ntp.conf hook has servers to merge into /etc/ntp.conf.
+    sed -i 's/^#option ntp_servers/option ntp_servers/' ${D}${sysconfdir}/dhcpcd.conf
+
+    # Write the DHCP-learned servers into /etc/ntp.conf with 'iburst',
+    # so ntpd synchronizes quickly after boot.
+    sed -i 's/server $x$NL"/server $x iburst$NL"/' ${D}${libexecdir}/dhcpcd-hooks/50-ntp.conf
+
     install -d -m 0755 ${D}${libexecdir}/dhcpcd
     install -m 0644 ${UNPACKDIR}/ntp.conf ${D}${libexecdir}/dhcpcd/ntp.conf
 
