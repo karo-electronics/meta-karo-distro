@@ -149,7 +149,7 @@ new file mode 100644
 index 0000000..9169a6e
 --- /dev/null
 +++ b/src/wic/tarhelp.py
-@@ -0,0 +1,68 @@
+@@ -0,0 +1,69 @@
 +#
 +# Copyright 2026 Ka-Ro electronics GmbH
 +#
