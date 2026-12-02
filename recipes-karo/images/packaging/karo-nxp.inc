@@ -11,7 +11,7 @@
 do_create_flash_package[depends] += "virtual/bootloader:do_deploy"
 do_create_flash_package[depends] += "imx-boot:do_deploy"
 
-KARO_BOOTLOADER_RECIPES:use-nxp-bsp = " \
+KARO_BOOTLOADER_RECIPES = " \
     virtual/bootloader \
     imx-boot \
     imx-atf \
@@ -22,9 +22,9 @@ KARO_BOOTLOADER_RECIPES:use-nxp-bsp = " \
 # Ship the NXP EULA in the package's licenses/texts/ directory. It is required:
 # the bootloader images contain NXP proprietary firmware (ELE, DDR/HDMI
 # firmware) whose redistribution is governed by this agreement.
-KARO_PACKAGE_LICENSE_FILES:use-nxp-bsp:append = " ${FSL_EULA_FILE}:NXP-EULA"
+KARO_PACKAGE_LICENSE_FILES:append = " ${FSL_EULA_FILE}:NXP-EULA"
 
-KARO_PACKAGE_LICENSE_NOTES:use-nxp-bsp = " \
+KARO_PACKAGE_LICENSE_NOTES = " \
 The proprietary NXP firmware contained in the bootloader images is \
 covered by the NXP end user license agreement shipped as \
 'licenses/texts/NXP-EULA' in this package."
