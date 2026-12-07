@@ -1,5 +1,5 @@
 $package - flash package for $machine
-=====================================
+==================================================
 
 This package contains everything needed to set up a $machine module:
 the bootloader binaries, the 'uuu.auto' flash script and - for image

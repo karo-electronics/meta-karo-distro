@@ -2,7 +2,7 @@
 
 Distro Layer for the Ka-Ro Yocto BSP for Ka-Ro TX and QS CoMs.
 
-For documentation see our Yocto Guide: https://karo-electronics.github.io/docs/yocto-guide/index.html
+For documentation see our Yocto Guide: https://karo-electronics.github.io/docs/software-documentation/yocto-guide/wrynose/index.html
 
 ## Distros
 
@@ -25,7 +25,7 @@ from `DISTRO_FEATURES`; the `karo-distro/systemd` fragment switches to
 systemd). All images, including `karo-image-weston`, build and run with
 both sysvinit and systemd. `karo-image-minimal` supports `read-only-rootfs`
 and comes with it enabled per default, while all other graphical images
-only work correctly with a read-write rootfs.
+only work with a read-write rootfs.
 
 ## Layer configuration variables
 
@@ -51,6 +51,8 @@ details):
   storage device; set to `0` to keep the userfs partition at
   `USERFS_PARTITION_SIZE` (`recipes-karo/images/karo-image.inc`,
   `recipes-karo/images/karo-wic.inc`)
+* `KARO_FLASH_FIX_GPT` - `1` (default on eMMC devices) appends the
+  UUU flash script with a (`gpt rename`) command that fixes the GPT partition table when flashing it through a WIC image; set to `0` to skip this step.
 
 ## License
 
